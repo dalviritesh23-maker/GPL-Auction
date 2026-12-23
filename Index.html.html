@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Cricket Auction | Hosted Auth Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Gotu&family=Hind:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&family=Teko:wght@600;700&family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root,
+    body[data-theme="cream-gold"] {
+      --bg-canvas: #faf4e6;
+      --bg-gradient: radial-gradient(circle at 18% 12%, #fffcf5 0%, #f5ebd4 52%, #eadab8 100%);
+      --bg-header: rgba(255, 251, 242, 0.94);
+      --bg-card-top: #fffdf8;
+      --bg-card-bottom: #f6eedc;
+      --bg-elevated: #fff9ec;
+      --bg-subtle-box: #f3e8d0;
+      --bg-input: #ffffff;
+      --bg-modal-backdrop: rgba(34, 24, 10, 0.68);
+      --text-strong: #1e160a;
+      --text-body: #382a16;
+      --text-muted: #6f5b3e;
+      --border-subtle: rgba(166, 124, 34, 0.28);
+      --border-strong: rgba(180, 126, 18, 0.65);
+      --accent-primary: #b87a08;
+      --accent-bright: #966100;
+      --accent-glow: rgba(184, 122, 8, 0.22);
+      --accent-tint: rgba(184, 122, 8, 0.12);
+      --accent-contrast-text: #fffdf8;
+      --gold-text-grad: linear-gradient(135deg, #8a5700 0%, #c88608 48%, #7a4b00 100%);
+      --gold-btn-grad: linear-gradient(135deg, #9f6704 0%, #d49212 52%, #8a5600 100%);
+      --emerald-bright: #0f7648;
+      --emerald-soft: rgba(16, 122, 74, 0.14);
+      --crimson-bright: #b91c1c;
+      --crimson-soft: rgba(185, 28, 28, 0.12);
+      --card-shadow: 0 10px 24px rgba(84, 58, 14, 0.09);
+      --gold-glow-shadow: 0 14px 32px rgba(150, 102, 12, 0.16);
+    }
+
+    body[data-theme="pearl-navy"] {
+      --bg-canvas: #eef3fa;
+      --bg-gradient: radial-gradient(circle at 20% 10%, #ffffff 0%, #e4ecf8 55%, #d2dfef 100%);
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card-top: #ffffff;
+      --bg-card-bottom: #eef3fa;
+      --bg-elevated: #f8faff;
+      --bg-subtle-box: #e3ecf7;
+      --bg-input: #ffffff;
+      --bg-modal-backdrop: rgba(12, 24, 48, 0.68);
+      --text-strong: #0f1d36;
+      --text-body: #1f3356;
+      --text-muted: #4b648f;
+      --border-subtle: rgba(30, 79, 158, 0.24);
+      --border-strong: rgba(30, 79, 158, 0.62);
+      --accent-primary: #1d4ed8;
+      --accent-bright: #1e40af;
+      --accent-glow: rgba(29, 78, 216, 0.22);
+      --accent-tint: rgba(29, 78, 216, 0.11);
+      --accent-contrast-text: #ffffff;
+      --gold-text-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #172554 100%);
+      --gold-btn-grad: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 52%, #1e40af 100%);
+      --emerald-bright: #0f7648;
+      --emerald-soft: rgba(15, 118, 72, 0.13);
+      --crimson-bright: #b91c1c;
+      --crimson-soft: rgba(185, 28, 28, 0.12);
+      --card-shadow: 0 10px 24px rgba(15, 29, 54, 0.08);
+      --gold-glow-shadow: 0 14px 32px rgba(29, 78, 216, 0.15);
+    }
+
+    body[data-theme="emerald-pitch"] {
+      --bg-canvas: #04170e;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #0c3b24 0%, #061f13 55%, #030e08 100%);
+      --bg-header: rgba(5, 24, 15, 0.94);
+      --bg-card-top: #0b291a;
+      --bg-card-bottom: #06160e;
+      --bg-elevated: #0e3321;
+      --bg-subtle-box: rgba(3, 14, 8, 0.72);
+      --bg-input: #05180f;
+      --bg-modal-backdrop: rgba(1, 8, 4, 0.85);
+      --text-strong: #f4fbf7;
+      --text-body: #d7ede1;
+      --text-muted: #8fb8a2;
+      --border-subtle: rgba(212, 175, 55, 0.25);
+      --border-strong: rgba(234, 185, 72, 0.72);
+      --accent-primary: #d4af37;
+      --accent-bright: #f5d77f;
+      --accent-glow: rgba(212, 175, 55, 0.35);
+      --accent-tint: rgba(212, 175, 55, 0.14);
+      --accent-contrast-text: #120d02;
+      --gold-text-grad: linear-gradient(135deg, #fff3bd 0%, #eab948 45%, #b88719 100%);
+      --gold-btn-grad: linear-gradient(135deg, #f3d27a 0%, #d4a024 52%, #9e700b 100%);
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --crimson-bright: #f87171;
+      --crimson-soft: rgba(239, 68, 68, 0.18);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      --gold-glow-shadow: 0 0 28px rgba(212, 175, 55, 0.24);
+    }
+
+    body[data-theme="royal-gold"] {
+      --bg-canvas: #07080c;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1d1a11 0%, #0c0e14 55%, #050609 100%);
+      --bg-header: rgba(10, 12, 18, 0.94);
+      --bg-card-top: #171922;
+      --bg-card-bottom: #0d0f14;
+      --bg-elevated: #1e212d;
+      --bg-subtle-box: rgba(7, 8, 12, 0.75);
+      --bg-input: #0a0c12;
+      --bg-modal-backdrop: rgba(2, 3, 6, 0.85);
+      --text-strong: #ffffff;
+      --text-body: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(212, 175, 55, 0.24);
+      --border-strong: rgba(234, 185, 72, 0.72);
+      --accent-primary: #d4af37;
+      --accent-bright: #f5d77f;
+      --accent-glow: rgba(212, 175, 55, 0.35);
+      --accent-tint: rgba(212, 175, 55, 0.14);
+      --accent-contrast-text: #120d02;
+      --gold-text-grad: linear-gradient(135deg, #fff3bd 0%, #eab948 45%, #b88719 100%);
+      --gold-btn-grad: linear-gradient(135deg, #f3d27a 0%, #d4a024 52%, #9e700b 100%);
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --crimson-bright: #f87171;
+      --crimson-soft: rgba(239, 68, 68, 0.18);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.52);
+      --gold-glow-shadow: 0 0 28px rgba(212, 175, 55, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background-color: var(--bg-canvas); background-image: var(--bg-gradient); background-attachment: fixed;
+      color: var(--text-body); font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden;
+    }
+    body.has-custom-bg { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .font-display { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.04em; }
+    .font-hud { font-family: 'Orbitron', 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
+    body[data-league-font="tiro-devanagari"] .brand-title-row h1 { font-family: 'Tiro Devanagari Marathi', Georgia, serif; font-weight: 400; }
+    body[data-league-font="teko"] .brand-title-row h1 { font-family: 'Teko', sans-serif; font-weight: 700; }
+    body[data-league-font="hind"] .brand-title-row h1 { font-family: 'Hind', sans-serif; font-weight: 700; }
+    body[data-league-font="yatra-one"] .brand-title-row h1 { font-family: 'Yatra One', cursive; font-weight: 400; }
+    body[data-league-font="gotu"] .brand-title-row h1 { font-family: 'Gotu', sans-serif; font-weight: 400; }
+
+    .gold-text { background: var(--gold-text-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gold-card { background: linear-gradient(165deg, var(--bg-card-top) 0%, var(--bg-card-bottom) 100%); border: 1px solid var(--border-subtle); box-shadow: var(--card-shadow); }
+    .gold-border-glow { border: 1.5px solid var(--border-strong); box-shadow: var(--gold-glow-shadow); }
+    .gold-btn { background: var(--gold-btn-grad); color: var(--accent-contrast-text); font-weight: 800; border: none; box-shadow: 0 4px 14px var(--accent-glow); cursor: pointer; }
+    .gold-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    #app-shell { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+    body.stage-mode .header-actions, body.stage-mode .round-strip .stage-hide { display: none !important; }
+
+    .top-header {
+      background: var(--bg-header); border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; flex: 1 1 320px; min-width: 0; }
+    .brand-logo { width: 62px; height: 62px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 2px solid var(--border-strong); background: var(--gold-btn-grad); color: var(--accent-contrast-text); }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-titles { flex: 1 1 auto; min-width: 0; padding: 6px 14px; border-radius: 16px; background: var(--bg-elevated); border: 1.5px solid var(--border-strong); }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title-row h1 { font-size: clamp(1.3rem, 2.4vw, 2.1rem); font-weight: 900; line-height: 1.25; margin: 0; }
+    .league-code-pill { font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 999px; background: var(--accent-tint); border: 1px solid var(--border-strong); color: var(--accent-bright); }
+    .brand-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .header-right-cluster { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; }
+    .nav-tabs-bar { display: flex; align-items: center; gap: 4px; background: var(--bg-subtle-box); padding: 3px; border-radius: 11px; border: 1px solid var(--border-subtle); flex-wrap: wrap; }
+    .nav-tab-btn { padding: 6px 11px; border-radius: 8px; font-size: 11px; font-weight: 700; color: var(--text-muted); background: transparent; border: none; cursor: pointer; }
+    .nav-tab-btn.active { background: var(--gold-btn-grad); color: var(--accent-contrast-text); font-weight: 800; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .pill-btn { padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-body); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .pill-btn:hover:not(:disabled) { border-color: var(--border-strong); color: var(--accent-bright); }
+    .pill-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .pill-btn.active-mode { background: var(--accent-tint); border-color: var(--accent-primary); color: var(--accent-bright); }
+    .pill-btn.excel-btn { background: var(--emerald-soft); border-color: rgba(15, 118, 72, 0.45); color: var(--emerald-bright); }
+    .pill-btn.danger-btn { background: var(--crimson-soft); border-color: rgba(185, 28, 28, 0.45); color: var(--crimson-bright); }
+    .pill-btn.danger-armed { background: #b91c1c; color: #fff; }
+
+    .round-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; border-radius: 12px; margin-bottom: 10px; }
+    .round-pill-list { display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 100%; }
+    .round-chip { padding: 4px 8px; border-radius: 7px; font-size: 10px; font-weight: 800; border: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-muted); cursor: pointer; }
+    .round-chip.active { background: var(--gold-btn-grad); color: var(--accent-contrast-text); }
+    .round-chip.completed { border-color: rgba(15, 118, 72, 0.45); color: var(--emerald-bright); background: var(--emerald-soft); }
+
+    .auction-stage-grid { display: grid; grid-template-columns: minmax(330px, 420px) minmax(0, 1fr); gap: 12px; align-items: start; }
+    @media (max-width: 1024px) { .auction-stage-grid { grid-template-columns: 1fr; } }
+
+    .spotlight-panel { border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .spotlight-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .round-badge { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-tint); border: 1px solid var(--border-strong); color: var(--accent-bright); text-transform: uppercase; }
+    .status-badge { font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald-bright); border: 1px solid rgba(15, 118, 72, 0.4); text-transform: uppercase; }
+    .status-badge.sold { background: var(--crimson-soft); color: var(--crimson-bright); border-color: rgba(185, 28, 28, 0.45); }
+
+    .player-stage-backdrop { width: 100%; min-height: 220px; border-radius: 16px; padding: 10px; background-color: var(--bg-subtle-box); background-size: cover; background-position: center; border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; }
+    .player-frame-outer { background: var(--gold-btn-grad); padding: 3px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+    .player-frame-inner { width: 100%; height: 100%; overflow: hidden; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; }
+    .player-frame-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .shape-octagon .player-frame-outer, .shape-octagon .player-frame-inner { clip-path: polygon(18% 0%, 82% 0%, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0% 82%, 0% 18%); }
+    .shape-shield .player-frame-outer, .shape-shield .player-frame-inner { clip-path: polygon(50% 0%, 96% 14%, 88% 72%, 50% 100%, 12% 72%, 4% 14%); }
+    .shape-rounded .player-frame-outer { border-radius: 22px; } .shape-rounded .player-frame-inner { border-radius: 19px; }
+    .shape-circle .player-frame-outer, .shape-circle .player-frame-inner { border-radius: 9999px; }
+    .spotlight-portrait { width: 210px; height: 216px; }
+    .shape-circle .spotlight-portrait { width: 212px; height: 212px; }
+
+    .player-role-pill { display: inline-block; margin: 6px auto 0; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 11px; border-radius: 999px; background: var(--bg-subtle-box); border: 1px solid var(--border-subtle); color: var(--accent-bright); }
+    .spotlight-player-name { font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 900; color: var(--text-strong); margin: 4px 0; text-align: center; text-transform: uppercase; }
+    .bid-boxes-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .bid-stat-box { background: var(--bg-subtle-box); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; }
+    .bid-stat-box.highlight { background: var(--accent-tint); border-color: var(--border-strong); }
+    .bid-stat-label { font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .bid-stat-num { font-size: 1.1rem; font-weight: 900; color: var(--text-strong); }
+
+    .auction-log-strip { width: 100%; padding: 5px 9px; border-radius: 8px; background: var(--bg-subtle-box); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .auction-log-text { font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-release-btn { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--crimson-soft); border: 1px solid rgba(185, 28, 28, 0.4); color: var(--crimson-bright); cursor: pointer; }
+
+    .bid-step-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .step-btn { padding: 6px 4px; border-radius: 8px; font-size: 11px; font-weight: 800; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--accent-bright); cursor: pointer; }
+    .manual-bid-row { display: flex; gap: 6px; margin-top: 6px; }
+    .dark-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 6px 10px; font-size: 12px; color: var(--text-strong); font-weight: 600; outline: none; }
+    .hammer-action-row { display: grid; grid-template-columns: 1.4fr 1fr 0.85fr; gap: 6px; margin-top: 6px; }
+    .sold-hammer-btn { padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 900; text-transform: uppercase; background: linear-gradient(135deg, #059669 0%, #10b981 55%, #047857 100%); color: #fff; border: none; cursor: pointer; }
+    .sold-hammer-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .unsold-btn { padding: 9px 8px; border-radius: 10px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; background: var(--crimson-soft); border: 1px solid rgba(185, 28, 28, 0.42); color: var(--crimson-bright); cursor: pointer; }
+    .next-player-btn { padding: 9px 8px; border-radius: 10px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--accent-bright); cursor: pointer; }
+
+    .teams-bid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 640px) { .teams-bid-grid { grid-template-columns: 1fr; } }
+    .team-bid-card { border-radius: 14px; padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; border-width: 1.5px; border-style: solid; }
+    .team-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .team-card-ident { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .team-logo-thumb, .team-owner-thumb { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1.5px solid rgba(255, 255, 255, 0.8); flex-shrink: 0; }
+    .team-code-tag { font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 5px; }
+    .team-title-text { font-size: 12.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+    .round-quota-badge { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .quota-full { background: rgba(185, 28, 28, 0.25); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.65); }
+    .team-card-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .purse-limit-hero-box, .max-bid-hero-box { border-radius: 10px; padding: 5px 9px; display: flex; flex-direction: column; }
+    .purse-limit-hero-value, .max-bid-hero-value { font-size: 1.02rem; font-weight: 900; }
+
+    .panel-card { border-radius: 18px; padding: 16px; }
+    .section-heading { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-bright); margin: 0 0 10px; }
+    .roster-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-subtle); }
+    table.roster-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.roster-table th { background: var(--bg-subtle-box); color: var(--accent-bright); font-weight: 800; text-transform: uppercase; font-size: 10px; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+    table.roster-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); }
+    .mini-avatar { width: 34px; height: 38px; object-fit: cover; border-radius: 7px; border: 1px solid var(--border-strong); }
+
+    .preview-team-banner { border-radius: 18px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; border-width: 2px; border-style: solid; }
+    .preview-metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(105px, 1fr)); gap: 10px; }
+    .preview-metric-box { border-radius: 12px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .squad-roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .squad-player-card { border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 10px; border-width: 1.5px; border-style: solid; }
+    .squad-card-portrait { width: 58px; height: 64px; flex-shrink: 0; }
+    .vertical-purse-list { display: flex; flex-direction: column; gap: 8px; }
+    .vertical-purse-row { border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-width: 1.5px; border-style: solid; cursor: pointer; }
+    .vertical-purse-row.active-team { outline: 2px solid var(--text-strong); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: var(--bg-modal-backdrop); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .sold-modal-card { width: 100%; max-width: 450px; border-radius: 24px; padding: 22px; text-align: center; }
+    .sold-stamp { display: inline-block; font-size: 1.4rem; font-weight: 900; letter-spacing: 0.16em; padding: 4px 16px; border-radius: 10px; color: #10b981; border: 3px solid #10b981; margin-bottom: 10px; }
+    .sold-modal-portrait { width: 150px; height: 160px; margin: 0 auto 10px; }
+
+    #auth-gate {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .auth-card { width: 100%; max-width: 460px; border-radius: 22px; padding: 24px; }
+
+    #toast-banner { position: fixed; bottom: 18px; right: 18px; z-index: 80; padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 800; background: var(--bg-elevated); border: 1.5px solid var(--border-strong); color: var(--accent-bright); transform: translateY(80px); opacity: 0; transition: all 0.22s ease; pointer-events: none; }
+    #toast-banner.show { transform: translateY(0); opacity: 1; }
+    .hidden { display: none !important; }
+
+    @media print {
+      .top-header, .round-strip, .spotlight-controls, .header-actions, #toast-banner { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body data-theme="cream-gold" data-league-font="tiro-devanagari" class="shape-octagon">
+  <!-- ==================== HOSTED AUTH + EVENT PASS GATE ==================== -->
+  <section id="auth-gate">
+    <div class="auth-card gold-card gold-border-glow space-y-4">
+      <div class="text-center">
+        <span class="league-code-pill">HOSTED AUCTION GATE</span>
+        <h1 class="font-display text-2xl font-black gold-text mt-2">Event Operator Login</h1>
+        <p class="text-xs text-[var(--text-muted)] mt-1">Sign in with Supabase pass or enter Local Demo / Offline mode to test.</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Supabase URL</label>
+          <input id="auth-sb-url" type="text" placeholder="https://xxxx.supabase.co" class="dark-input text-xs" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Supabase Anon Key</label>
+          <input id="auth-sb-key" type="password" placeholder="eyJ..." class="dark-input text-xs" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Operator Email</label>
+            <input id="auth-email" type="email" placeholder="operator@club.com" class="dark-input text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Password</label>
+            <input id="auth-password" type="password" placeholder="••••••••" class="dark-input text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Event Pass Code (48-Hr Validity)</label>
+          <input id="auth-event-code" type="text" placeholder="GPL-2026-48H" class="dark-input text-xs uppercase" />
+        </div>
+      </div>
+
+      <div id="auth-status-msg" class="text-xs font-bold text-[var(--crimson-bright)] min-h-[16px]"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" onclick="loginAndUnlockAuction()" class="gold-btn py-2.5 rounded-[10px] text-xs uppercase">Unlock Hosted Pass</button>
+        <button type="button" onclick="enterLocalDemoMode()" class="pill-btn justify-center py-2.5 text-xs">Local Demo Mode</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN AUCTION APP ==================== -->
+  <div id="app-shell" class="hidden">
+    <header class="top-header">
+      <div class="brand-group">
+        <div id="header-logo-box" class="brand-logo"></div>
+        <div class="brand-titles">
+          <div class="brand-title-row">
+            <h1 id="header-league-name" class="gold-text">ROYAL PREMIER CRICKET AUCTION</h1>
+            <span id="header-league-code" class="league-code-pill">RPCA-26</span>
+            <span id="pass-expiry-pill" class="round-badge">Local Demo</span>
+          </div>
+          <p id="header-league-subtitle" class="brand-subtitle"></p>
+        </div>
+      </div>
+
+      <div class="header-right-cluster">
+        <nav class="nav-tabs-bar">
+          <button id="tab-live" onclick="switchTab('live')" class="nav-tab-btn active">1. Live Auction</button>
+          <button id="tab-preview" onclick="switchTab('preview')" class="nav-tab-btn">2. Team Preview</button>
+          <button id="tab-players" onclick="switchTab('players')" class="nav-tab-btn">3. Players &amp; Teams</button>
+          <button id="tab-setup" onclick="switchTab('setup')" class="nav-tab-btn">4. Setup &amp; Profiles</button>
+        </nav>
+
+        <div class="header-actions">
+          <select id="header-profile-select" onchange="switchAuctionProfile(this.value)" class="dark-input py-1 px-2 text-xs font-bold" style="width:auto;min-width:155px;" title="Switch Saved Auction Profile"></select>
+          <button id="cloud-sync-btn" onclick="syncStateToCloud()" class="pill-btn hidden">Cloud Save</button>
+          <button id="header-undo-btn" onclick="performUndo()" class="pill-btn" disabled>Undo (0)</button>
+          <button id="stage-mode-btn" onclick="toggleStageMode()" class="pill-btn">Stage View</button>
+          <button onclick="window.print()" class="pill-btn">Print</button>
+          <button onclick="exportAuctionExcel()" class="pill-btn excel-btn">Export Excel</button>
+          <label class="pill-btn">Import<input type="file" accept=".json,application/json" class="hidden" onchange="importStateJson(event)" /></label>
+          <button onclick="exportStateJson()" class="pill-btn">Export</button>
+          <button onclick="lockAndLogout()" class="pill-btn danger-btn">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="p-3 md:p-4 flex-1">
+      <!-- TAB 1: LIVE AUCTION -->
+      <section id="view-live">
+        <div class="round-strip gold-card">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-extrabold uppercase text-[var(--text-muted)]">Rounds:</span>
+            <div id="round-chips-container" class="round-pill-list"></div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="pool-readiness-pill" class="round-badge">Pool: 0 / 0</span>
+            <button type="button" onclick="shuffleRoundOrder(state.activeRound)" class="pill-btn stage-hide py-1 px-2 text-[10px]">Randomize Order</button>
+            <div id="round-rule-summary" class="text-[11px] font-semibold text-[var(--text-muted)]"></div>
+          </div>
+        </div>
+
+        <div class="auction-stage-grid">
+          <div class="spotlight-panel gold-card">
+            <div class="spotlight-top-row">
+              <span id="spotlight-round-tag" class="round-badge"></span>
+              <span id="spotlight-status-badge" class="status-badge">ON THE BLOCK</span>
+            </div>
+
+            <div id="player-stage-backdrop" class="player-stage-backdrop">
+              <div class="player-frame-outer spotlight-portrait">
+                <div class="player-frame-inner">
+                  <img id="spotlight-player-photo" src="" alt="Player Photo" />
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <span id="spotlight-player-role" class="player-role-pill"></span>
+              <h2 id="spotlight-player-name" class="font-display spotlight-player-name"></h2>
+            </div>
+
+            <div class="bid-boxes-row">
+              <div class="bid-stat-box">
+                <span class="bid-stat-label">Round Base Price</span>
+                <span id="spotlight-base-price" class="font-hud bid-stat-num"></span>
+              </div>
+              <div class="bid-stat-box highlight">
+                <span class="bid-stat-label">Current Highest Bid</span>
+                <span id="spotlight-current-bid" class="font-hud bid-stat-num gold-text"></span>
+              </div>
+            </div>
+
+            <div class="auction-log-strip">
+              <span id="spotlight-log-text" class="auction-log-text"></span>
+              <div class="flex gap-1 flex-shrink-0">
+                <button id="release-current-sold-btn" onclick="releaseActiveSoldPlayer()" class="mini-release-btn hidden">Release</button>
+                <button id="quick-release-last-btn" onclick="performUndo()" class="mini-release-btn hidden">Undo</button>
+              </div>
+            </div>
+
+            <div class="spotlight-controls">
+              <div class="bid-step-row">
+                <button id="step-btn-1" onclick="applyStepBid(0)" class="step-btn"></button>
+                <button id="step-btn-2" onclick="applyStepBid(1)" class="step-btn"></button>
+                <button id="step-btn-3" onclick="applyStepBid(2)" class="step-btn"></button>
+                <button id="step-btn-4" onclick="applyStepBid(3)" class="step-btn"></button>
+              </div>
+              <div class="manual-bid-row">
+                <input id="manual-bid-input" type="number" min="0" step="10" class="dark-input font-hud" onkeydown="if(event.key==='Enter') applyManualBid()" />
+                <button onclick="applyManualBid()" class="gold-btn px-3.5 rounded-[9px] text-xs uppercase">Set Bid</button>
+              </div>
+              <div class="hammer-action-row">
+                <button id="hammer-sold-btn" onclick="openSoldModal()" class="sold-hammer-btn">SOLD!</button>
+                <button id="hammer-unsold-btn" onclick="markPlayerUnsold()" class="unsold-btn">UNSOLD</button>
+                <button id="next-player-btn" onclick="nextPlayerInRound()" class="next-player-btn">Random &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="teams-bid-grid" class="teams-bid-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TEAM PREVIEW -->
+      <section id="view-preview" class="hidden">
+        <div class="panel-card gold-card mb-3 flex flex-wrap gap-2 items-center justify-between">
+          <div class="flex flex-wrap gap-2 items-center">
+            <button onclick="prevPreviewTeam()" class="pill-btn">&larr; Prev</button>
+            <select id="preview-team-select" onchange="selectPreviewTeamFromDropdown(this.value)" class="dark-input" style="width:auto;min-width:210px;"></select>
+            <button onclick="nextPreviewTeam()" class="pill-btn">Next &rarr;</button>
+            <select id="preview-target-round-select" onchange="selectPreviewTargetRound(this.value)" class="dark-input font-hud" style="width:auto;min-width:170px;"></select>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button id="auto-cycle-toggle-btn" onclick="toggleTeamAutoCycle()" class="pill-btn active-mode">Auto Cycle: ON</button>
+            <select id="auto-cycle-interval-select" onchange="changeTeamCycleInterval(this.value)" class="dark-input" style="width:auto;">
+              <option value="3000">3s</option>
+              <option value="5000" selected>5s</option>
+              <option value="8000">8s</option>
+              <option value="12000">12s</option>
+            </select>
+            <span id="auto-cycle-status-badge" class="round-badge"></span>
+          </div>
+        </div>
+
+        <div id="preview-team-banner" class="preview-team-banner gold-card gold-border-glow"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 panel-card gold-card">
+            <h3 class="section-heading">All Teams — Purse &amp; Max Bid</h3>
+            <div id="preview-vertical-purse-list" class="vertical-purse-list"></div>
+          </div>
+          <div class="lg:col-span-7 panel-card gold-card">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="preview-roster-heading" class="section-heading m-0">Acquired Squad</h3>
+              <span id="preview-roster-count" class="text-xs font-bold text-[var(--text-muted)]"></span>
+            </div>
+            <div id="preview-squad-grid" class="squad-roster-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PLAYERS & TEAMS -->
+      <section id="view-players" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 panel-card gold-card space-y-4">
+            <div>
+              <h3 id="player-form-title" class="section-heading">Add New Player</h3>
+              <form id="player-form" onsubmit="handlePlayerFormSubmit(event)" class="space-y-2.5">
+                <input type="hidden" id="edit-player-id" />
+                <input id="player-name-input" type="text" required placeholder="Player Name" class="dark-input" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="player-role-input" class="dark-input">
+                    <option value="Batsman">Batsman</option>
+                    <option value="Bowler">Bowler</option>
+                    <option value="All-Rounder" selected>All-Rounder</option>
+                    <option value="Wicket-Keeper">Wicket-Keeper</option>
+                  </select>
+                  <select id="player-round-input" class="dark-input"></select>
+                </div>
+                <input id="player-photo-file" type="file" accept="image/*" onchange="handlePlayerPhotoFile(event)" class="dark-input text-xs" />
+                <div class="flex items-center gap-2">
+                  <img id="player-photo-preview" src="" alt="Preview" class="mini-avatar" />
+                  <button type="submit" class="gold-btn flex-1 py-2 rounded-[9px] text-xs uppercase">Save Player</button>
+                  <button type="button" onclick="resetPlayerForm()" class="pill-btn">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+              <h4 class="section-heading m-0">CSV / Excel Pool Import</h4>
+              <div class="flex gap-2">
+                <button type="button" onclick="downloadPlayerCsvTemplate()" class="pill-btn text-xs">Download CSV Template</button>
+                <label class="pill-btn active-mode text-xs cursor-pointer">
+                  Upload CSV / XLSX
+                  <input type="file" accept=".csv,.xlsx,.xls" class="hidden" onchange="handlePlayerSpreadsheetImport(event)" />
+                </label>
+              </div>
+              <textarea id="bulk-players-textarea" rows="3" placeholder="Name, Role, Round" class="dark-input text-xs"></textarea>
+              <button onclick="handleBulkAddPlayers()" class="pill-btn w-full justify-center">Import Lines</button>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+              <h4 class="section-heading m-0">Bulk Photo Match by Name</h4>
+              <label class="pill-btn w-full justify-center active-mode cursor-pointer">
+                Select Multiple Photos
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleBulkPhotosByName(event)" />
+              </label>
+              <div id="bulk-photo-match-report" class="text-[11px] text-[var(--text-muted)]"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="panel-card gold-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="section-heading m-0">Player Pool (<span id="pool-total-count">0</span>)</h3>
+                <div class="flex gap-2 flex-wrap">
+                  <select id="filter-round-select" onchange="renderPlayersManagement()" class="dark-input py-1 text-xs" style="width:auto;"></select>
+                  <select id="filter-status-select" onchange="renderPlayersManagement()" class="dark-input py-1 text-xs" style="width:auto;">
+                    <option value="ALL">All Status</option>
+                    <option value="AVAILABLE">Available</option>
+                    <option value="SOLD">Sold</option>
+                    <option value="UNSOLD">Unsold</option>
+                  </select>
+                  <button id="delete-all-players-btn" type="button" onclick="handleOneTimeDeleteAllPlayers()" class="pill-btn danger-btn text-[11px]">Delete All</button>
+                </div>
+              </div>
+              <div class="roster-table-wrap">
+                <table class="roster-table">
+                  <thead><tr><th>Player</th><th>Round</th><th>Role</th><th>Status</th><th>Sold</th><th>Actions</th></tr></thead>
+                  <tbody id="players-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card gold-card">
+              <h3 class="section-heading">Teams, Logos &amp; Owners</h3>
+              <div id="teams-editor-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETUP & MULTI-AUCTION PROFILES -->
+      <section id="view-setup" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="panel-card gold-card gold-border-glow space-y-3">
+              <h3 class="section-heading m-0">Multi-Auction Profiles (Base Template Switcher)</h3>
+              <div class="flex gap-2 flex-wrap">
+                <input id="new-profile-name" type="text" placeholder="New Auction Name (e.g. MPL 2027)" class="dark-input flex-1 min-w-[160px]" />
+                <input id="new-profile-code" type="text" placeholder="Code (MPL27)" class="dark-input w-28 uppercase" />
+                <button type="button" onclick="createNewAuctionProfile(false)" class="gold-btn px-3 rounded-[9px] text-xs">Create Blank</button>
+                <button type="button" onclick="createNewAuctionProfile(true)" class="pill-btn active-mode text-xs">Clone Current</button>
+              </div>
+              <div id="profiles-list-container" class="space-y-2"></div>
+            </div>
+
+            <div class="panel-card gold-card space-y-3">
+              <h3 class="section-heading m-0">Core Auction Parameters</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">League Name</label>
+                  <input id="setup-league-name" type="text" class="dark-input" oninput="updateLeagueSettingsLive()" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">League Code</label>
+                  <input id="setup-league-code" type="text" class="dark-input" oninput="updateLeagueSettingsLive()" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Team Count (2–20)</label>
+                  <input id="setup-team-count" type="number" min="2" max="20" class="dark-input font-hud" onchange="updateTeamCount(this.value)" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Squad / Team (1–30)</label>
+                  <input id="setup-squad-size" type="number" min="1" max="30" class="dark-input font-hud" onchange="updateSquadSize(this.value)" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Rounds (1–30)</label>
+                  <input id="setup-total-rounds" type="number" min="1" max="30" class="dark-input font-hud" onchange="updateTotalRounds(this.value)" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Starting Purse</label>
+                  <input id="setup-starting-purse" type="number" min="100" step="100" class="dark-input font-hud" onchange="updateStartingPurse(this.value)" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Currency / Unit</label>
+                  <select id="setup-currency-unit" class="dark-input" onchange="updateCurrencySettings()">
+                    <option value="PTS">PTS</option>
+                    <option value="₹">₹ (INR)</option>
+                    <option value="L">Lakhs (L)</option>
+                    <option value="Cr">Crores (Cr)</option>
+                    <option value="K">K</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Max Bid / Player (0=Off)</label>
+                  <input id="setup-max-bid-cap" type="number" min="0" step="50" class="dark-input font-hud" onchange="updateBidRules()" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-1 text-xs">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="setup-hard-quota-lock" type="checkbox" onchange="updateBidRules()" /> Hard Round Quota Lock
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="setup-auto-reauction" type="checkbox" onchange="updateBidRules()" /> Auto Re-Auction Unsold
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="setup-indian-format" type="checkbox" onchange="updateCurrencySettings()" /> Indian Comma Format
+                </label>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 pt-1">
+                <input id="step-cfg-0" type="number" min="1" class="dark-input font-hud text-xs" onchange="updateBidSteps()" />
+                <input id="step-cfg-1" type="number" min="1" class="dark-input font-hud text-xs" onchange="updateBidSteps()" />
+                <input id="step-cfg-2" type="number" min="1" class="dark-input font-hud text-xs" onchange="updateBidSteps()" />
+                <input id="step-cfg-3" type="number" min="1" class="dark-input font-hud text-xs" onchange="updateBidSteps()" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">Theme</label>
+                  <select id="setup-theme-select" class="dark-input" onchange="setTheme(this.value)">
+                    <option value="cream-gold">Cream Ivory &amp; Gold</option>
+                    <option value="pearl-navy">Soft Pearl &amp; Navy</option>
+                    <option value="emerald-pitch">Emerald Pitch (Dark)</option>
+                    <option value="royal-gold">Royal Gold (Dark)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">League Font</label>
+                  <select id="setup-league-font" class="dark-input" onchange="setLeagueFont(this.value)">
+                    <option value="tiro-devanagari">Tiro Devanagari Marathi</option>
+                    <option value="teko">Teko</option>
+                    <option value="hind">Hind</option>
+                    <option value="yatra-one">Yatra One</option>
+                    <option value="gotu">Gotu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex gap-2 flex-wrap pt-2">
+                <label class="pill-btn cursor-pointer">Logo<input type="file" accept="image/*" class="hidden" onchange="handleLeagueLogoUpload(event)" /></label>
+                <label class="pill-btn cursor-pointer">Stage BG<input type="file" accept="image/*" class="hidden" onchange="handleStageBgUpload(event)" /></label>
+                <button type="button" onclick="clearStageBgImage()" class="pill-btn">Clear BG</button>
+                <button type="button" onclick="resetDemoData()" class="pill-btn danger-btn">Reset Demo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 panel-card gold-card space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="section-heading m-0">Round Base Prices &amp; Quotas</h3>
+              <div class="flex gap-1.5">
+                <input id="bulk-round-base" type="number" min="0" placeholder="Base" class="dark-input font-hud w-24 py-1 text-xs" />
+                <input id="bulk-round-quota" type="number" min="0" placeholder="Quota" class="dark-input font-hud w-20 py-1 text-xs" />
+                <button type="button" onclick="applyRoundRulesToAll()" class="pill-btn text-xs">Apply All</button>
+              </div>
+            </div>
+            <div class="roster-table-wrap">
+              <table class="roster-table">
+                <thead><tr><th>Round</th><th>Base Price</th><th>Quota / Team</th></tr></thead>
+                <tbody id="round-config-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SOLD MODAL -->
+  <div id="sold-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSoldModal()">
+    <div class="sold-modal-card gold-card gold-border-glow">
+      <div class="sold-stamp">SOLD!</div>
+      <div class="player-frame-outer sold-modal-portrait"><div class="player-frame-inner"><img id="sold-modal-photo" src="" alt="" /></div></div>
+      <h3 id="sold-modal-player-name" class="font-display text-xl font-black uppercase"></h3>
+      <p id="sold-modal-role" class="text-xs font-bold uppercase text-[var(--accent-bright)]"></p>
+      <div class="mt-3 p-3 rounded-2xl bg-[var(--bg-subtle-box)] border border-[var(--border-strong)]">
+        <div id="sold-modal-team-name" class="font-display text-lg font-black"></div>
+        <div id="sold-modal-price" class="font-hud text-2xl font-black gold-text mt-1"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button onclick="closeSoldModal()" class="pill-btn justify-center py-2.5">Cancel</button>
+        <button onclick="confirmSoldPlayer()" class="sold-hammer-btn py-2.5">Confirm SOLD</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-banner"></div>
+
+  <script>
+    const REGISTRY_KEY = 'rpca_profiles_registry_v1';
+    const PROFILE_PREFIX = 'rpca_profile_state_';
+    const AUTH_CFG_KEY = 'rpca_supabase_cfg_v1';
+    const MAX_ROUNDS = 30;
+    const MAX_TEAMS = 20;
+    const MAX_UNDO_ITEMS = 30;
+    const VALID_LEAGUE_FONTS = ['tiro-devanagari', 'teko', 'hind', 'yatra-one', 'gotu'];
+    const TEAM_COLOR_PRESETS = [
+      { name: 'Purple', hex: '#7e22ce' }, { name: 'Blue', hex: '#1d4ed8' },
+      { name: 'Red', hex: '#dc2626' }, { name: 'Pista', hex: '#84cc16' },
+      { name: 'Grey', hex: '#64748b' }, { name: 'Sky Blue', hex: '#0ea5e9' },
+      { name: 'Orange', hex: '#ea580c' }, { name: 'Yellow', hex: '#eab308' }
+    ];
+
+    let registry = { activeProfileId: 'default_gpl', profiles: [] };
+    let state = null;
+    let previewCalcRound = 1;
+    let teamAutoCycleTimer = null;
+    let teamAutoCycleEnabled = true;
+    let teamAutoCycleIntervalMs = 5000;
+    let deleteAllArmed = false;
+    let pendingPlayerPhotoDataUrl = '';
+    let supabaseClient = null;
+    let passSession = null;
+    let expiryTimer = null;
+
+    const escapeHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const escapeXml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
+    function formatAmount(num) {
+      const n = Number(num || 0);
+      const unit = state?.settings?.currencyUnit || 'PTS';
+      const formatted = state?.settings?.indianNumberFormat !== false ? n.toLocaleString('en-IN') : n.toLocaleString();
+      return unit === '₹' ? `₹${formatted}` : `${formatted} ${unit}`;
+    }
+
+    function formatNumberOnly(num) {
+      const n = Number(num || 0);
+      return state?.settings?.indianNumberFormat !== false ? n.toLocaleString('en-IN') : n.toLocaleString();
+    }
+
+    function makeAvatarSvg(initials, roleLabel = '') {
+      const clean = (initials || 'PL').slice(0, 3).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260"><rect width="240" height="260" fill="#141620"/><circle cx="120" cy="94" r="42" fill="#d4af37" fill-opacity="0.25" stroke="#eab948" stroke-width="3"/><text x="120" y="106" text-anchor="middle" fill="#fbf0c4" font-family="sans-serif" font-weight="900" font-size="34">${escapeXml(clean)}</text>${roleLabel ? `<text x="120" y="218" text-anchor="middle" fill="#eab948" font-family="sans-serif" font-weight="800" font-size="13">${escapeXml(roleLabel.toUpperCase())}</text>` : ''}</svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function makeTeamLogoSvg(code, hex = '#d4af37') {
+      const clean = (code || 'TM').slice(0, 3).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="22" fill="${escapeXml(hex)}"/><path d="M60 14 L98 28 L90 74 L60 106 L30 74 L22 28 Z" fill="rgba(0,0,0,0.22)" stroke="#fff" stroke-width="3"/><text x="60" y="69" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="900" font-size="28">${escapeXml(clean)}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateTeams(count, existing = []) {
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        if (existing[i]) { out.push(existing[i]); continue; }
+        const preset = TEAM_COLOR_PRESETS[i % TEAM_COLOR_PRESETS.length];
+        const code = `T${i + 1}`;
+        out.push({
+          id: `t_${Date.now()}_${i + 1}`,
+          code,
+          name: `Franchise ${i + 1}`,
+          ownerName: `Owner ${i + 1}`,
+          jerseyColor: preset.hex,
+          teamLogo: makeTeamLogoSvg(code, preset.hex),
+          ownerPhoto: makeAvatarSvg(code)
+        });
+      }
+      return out;
+    }
+
+    function buildRoundMaps(totalRounds, baseMap = {}, quotaMap = {}) {
+      const roundBasePrices = {}, roundQuotas = {};
+      for (let r = 1; r <= totalRounds; r++) {
+        roundBasePrices[r] = Number.isFinite(Number(baseMap[r])) ? Number(baseMap[r]) : (r === 1 ? 500 : r <= 3 ? 300 : 100);
+        roundQuotas[r] = Number.isFinite(Number(quotaMap[r])) ? Number(quotaMap[r]) : (r === 1 ? 2 : 1);
+      }
+      return { roundBasePrices, roundQuotas };
+    }
+
+    function buildSubtitle(s) {
+      return `${s.teamCount} Teams • ${s.totalRounds} Rounds • ${s.squadSize} Squad/Team • ${formatNumberOnly(s.startingPurse)} ${s.currencyUnit}`;
+    }
+
+    function createAuctionState({ blank = false, name = 'ROYAL PREMIER CRICKET AUCTION', code = 'RPCA-26', teamCount = 8, squadSize = 14, totalRounds = 13 } = {}) {
+      const teams = generateTeams(teamCount);
+      const { roundBasePrices, roundQuotas } = buildRoundMaps(totalRounds);
+      const sampleNames = ['Aarav Kulkarni', 'Rohan Deshmukh', 'Kabir Joshi', 'Siddharth Patwardhan', 'Omkar Gokhale', 'Nikhil Sawant', 'Pranav Chitale', 'Yashwant Bhosale', 'Devansh More', 'Tanmay Jadhav', 'Harshvardhan Shinde', 'Samarth Pawar'];
+      const roles = ['All-Rounder', 'Batsman', 'Bowler', 'Wicket-Keeper'];
+      const players = blank ? [] : sampleNames.map((n, idx) => ({
+        id: `p_${idx + 1}_${Math.random().toString(36).slice(2, 5)}`,
+        name: n,
+        role: roles[idx % roles.length],
+        round: (idx % totalRounds) + 1,
+        photo: makeAvatarSvg(n.split(' ').map(w => w[0]).join(''), roles[idx % roles.length]),
+        status: 'AVAILABLE',
+        soldToTeamId: null,
+        soldPrice: null,
+        unsoldCycle: 0
+      }));
+
+      const settings = {
+        leagueName: name, leagueCode: code, leagueFont: 'tiro-devanagari',
+        leagueLogo: '', stageBackgroundImage: '',
+        teamCount, squadSize, totalRounds, startingPurse: 10000,
+        currencyUnit: 'PTS', indianNumberFormat: true,
+        maxBidPerPlayer: 0, hardQuotaLock: true, autoReauctionUnsold: true,
+        bidSteps: [50, 100, 250, 500], theme: 'cream-gold', playerShape: 'octagon',
+        roundBasePrices, roundQuotas
+      };
+      settings.leagueSubtitle = buildSubtitle(settings);
+
+      const first = players.find(p => p.round === 1) || players[0] || null;
+      return {
+        settings, activeRound: 1, selectedPlayerId: first ? first.id : null,
+        randomQueues: {}, currentBid: roundBasePrices[1] || 100,
+        leadingTeamId: null, hintedTeamId: null, previewTeamId: teams[0]?.id || null,
+        undoStack: [], teams, players
+      };
+    }
+
+    function loadRegistryAndState() {
+      try {
+        const rawReg = JSON.parse(localStorage.getItem(REGISTRY_KEY) || 'null');
+        if (rawReg && Array.isArray(rawReg.profiles) && rawReg.profiles.length) registry = rawReg;
+      } catch (_e) {}
+
+      if (!registry.profiles.length) {
+        const initial = createAuctionState();
+        registry = { activeProfileId: 'default_gpl', profiles: [{ id: 'default_gpl', name: initial.settings.leagueName, code: initial.settings.leagueCode, updatedAt: Date.now() }] };
+        saveProfileState('default_gpl', initial);
+        saveRegistry();
+      }
+      state = loadProfileState(registry.activeProfileId) || createAuctionState();
+      syncRegistryMeta();
+    }
+
+    function saveRegistry() { localStorage.setItem(REGISTRY_KEY, JSON.stringify(registry)); }
+    function loadProfileState(id) { try { const r = localStorage.getItem(PROFILE_PREFIX + id); return r ? JSON.parse(r) : null; } catch (_e) { return null; } }
+    function saveProfileState(id, data) { try { localStorage.setItem(PROFILE_PREFIX + id, JSON.stringify(data)); } catch (_e) {} }
+    function syncRegistryMeta() {
+      const meta = registry.profiles.find(p => p.id === registry.activeProfileId);
+      if (meta) { meta.name = state.settings.leagueName; meta.code = state.settings.leagueCode; meta.updatedAt = Date.now(); saveRegistry(); }
+    }
+    function saveState() { saveProfileState(registry.activeProfileId, state); syncRegistryMeta(); }
+
+    // ==================== HOSTED AUTH & PASS EXPIRY ====================
+    function loadAuthConfigUI() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(AUTH_CFG_KEY) || '{}');
+        if (cfg.url) document.getElementById('auth-sb-url').value = cfg.url;
+        if (cfg.key) document.getElementById('auth-sb-key').value = cfg.key;
+        if (cfg.email) document.getElementById('auth-email').value = cfg.email;
+        if (cfg.code) document.getElementById('auth-event-code').value = cfg.code;
+      } catch (_e) {}
+    }
+
+    function unlockAppShell(label, passId = null) {
+      passSession = { label, passId };
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('pass-expiry-pill').textContent = label;
+      document.getElementById('cloud-sync-btn').classList.toggle('hidden', !passId);
+      applyAllVisuals();
+      renderAll();
+    }
+
+    function enterLocalDemoMode() {
+      unlockAppShell('Local Demo');
+      showToast('Unlocked in Local Demo Mode');
+    }
+
+    function lockAndLogout() {
+      if (expiryTimer) { clearInterval(expiryTimer); expiryTimer = null; }
+      if (supabaseClient) supabaseClient.auth.signOut().catch(() => {});
+      passSession = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      document.getElementById('auth-status-msg').textContent = 'Session locked.';
+    }
+
+    async function loginAndUnlockAuction() {
+      const url = document.getElementById('auth-sb-url').value.trim();
+      const key = document.getElementById('auth-sb-key').value.trim();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const eventCode = document.getElementById('auth-event-code').value.trim().toUpperCase();
+      const statusEl = document.getElementById('auth-status-msg');
+
+      if (!url || !key || !email || !password || !eventCode) {
+        statusEl.textContent = 'Fill all Supabase & Event Pass fields (or use Local Demo Mode).';
+        return;
+      }
+      if (!window.supabase || !window.supabase.createClient) {
+        statusEl.textContent = 'Supabase SDK failed to load. Check internet connection.';
+        return;
+      }
+
+      statusEl.textContent = 'Verifying pass...';
+      localStorage.setItem(AUTH_CFG_KEY, JSON.stringify({ url, key, email, code: eventCode }));
+      supabaseClient = window.supabase.createClient(url, key);
+
+      const { error: authErr } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (authErr) { statusEl.textContent = authErr.message; return; }
+
+      const { data, error } = await supabaseClient.rpc('verify_auction_pass', { p_code: eventCode });
+      const row = Array.isArray(data) ? data[0] : data;
+      if (error || !row || !row.valid) {
+        statusEl.textContent = row?.reason || error?.message || 'Pass verification failed.';
+        return;
+      }
+
+      await loadStateFromCloud(row.pass_id);
+      const expText = row.valid_until ? `Pass until ${new Date(row.valid_until).toLocaleString()}` : 'Pass Active';
+      unlockAppShell(expText, row.pass_id);
+
+      if (expiryTimer) clearInterval(expiryTimer);
+      expiryTimer = setInterval(async () => {
+        const { data: chk } = await supabaseClient.rpc('verify_auction_pass', { p_code: eventCode });
+        const r = Array.isArray(chk) ? chk[0] : chk;
+        if (!r || !r.valid) {
+          lockAndLogout();
+          document.getElementById('auth-status-msg').textContent = 'Tournament pass expired.';
+        }
+      }, 60000);
+    }
+
+    async function loadStateFromCloud(passId) {
+      if (!supabaseClient || !passId) return;
+      const { data } = await supabaseClient.from('auction_states').select('state_json').eq('pass_id', passId).maybeSingle();
+      if (data && data.state_json && typeof data.state_json === 'object') {
+        state = data.state_json;
+        saveState();
+      }
+    }
+
+    async function syncStateToCloud() {
+      if (!supabaseClient || !passSession?.passId) { showToast('Cloud pass not active'); return; }
+      const { error } = await supabaseClient.from('auction_states').upsert({
+        pass_id: passSession.passId,
+        state_json: state,
+        updated_at: new Date().toISOString()
+      });
+      showToast(error ? `Sync failed: ${error.message}` : 'Synced to Cloud');
+    }
+
+    // ==================== PROFILES & UNDO ====================
+    function createNewAuctionProfile(cloneCurrent) {
+      const nameInput = document.getElementById('new-profile-name');
+      const codeInput = document.getElementById('new-profile-code');
+      const name = (nameInput.value || '').trim() || `Auction ${registry.profiles.length + 1}`;
+      const code = ((codeInput.value || '').trim() || `AUC${registry.profiles.length + 1}`).toUpperCase();
+      const id = `prof_${Date.now()}`;
+
+      let nextState;
+      if (cloneCurrent && state) {
+        nextState = JSON.parse(JSON.stringify(state));
+        nextState.settings.leagueName = name;
+        nextState.settings.leagueCode = code;
+        nextState.undoStack = [];
+        nextState.players.forEach(p => { p.status = 'AVAILABLE'; p.soldToTeamId = null; p.soldPrice = null; p.unsoldCycle = 0; });
+        nextState.leadingTeamId = null;
+        nextState.currentBid = nextState.settings.roundBasePrices[1] || 100;
+        nextState.activeRound = 1;
+      } else {
+        nextState = createAuctionState({ blank: true, name, code });
+      }
+
+      registry.profiles.push({ id, name, code, updatedAt: Date.now() });
+      registry.activeProfileId = id;
+      state = nextState;
+      saveRegistry(); saveState();
+      nameInput.value = ''; codeInput.value = '';
+      applyAllVisuals(); renderAll();
+      showToast(`${cloneCurrent ? 'Cloned' : 'Created'} profile: ${name}`);
+    }
+
+    function switchAuctionProfile(id) {
+      if (!id || id === registry.activeProfileId) return;
+      saveState();
+      const loaded = loadProfileState(id);
+      if (!loaded) return;
+      registry.activeProfileId = id;
+      state = loaded;
+      previewCalcRound = 1;
+      saveRegistry(); applyAllVisuals(); renderAll();
+      showToast(`Switched to ${state.settings.leagueName}`);
+    }
+
+    function deleteAuctionProfile(id) {
+      if (registry.profiles.length <= 1) { showToast('At least one profile required'); return; }
+      registry.profiles = registry.profiles.filter(p => p.id !== id);
+      localStorage.removeItem(PROFILE_PREFIX + id);
+      if (registry.activeProfileId === id) {
+        registry.activeProfileId = registry.profiles[0].id;
+        state = loadProfileState(registry.activeProfileId) || createAuctionState();
+      }
+      saveRegistry(); applyAllVisuals(); renderAll();
+      showToast('Profile deleted');
+    }
+
+    function pushUndoSnapshot(label) {
+      state.undoStack = [...(state.undoStack || []), {
+        label, activeRound: state.activeRound, selectedPlayerId: state.selectedPlayerId,
+        currentBid: state.currentBid, leadingTeamId: state.leadingTeamId,
+        players: JSON.parse(JSON.stringify(state.players)), teams: JSON.parse(JSON.stringify(state.teams))
+      }].slice(-MAX_UNDO_ITEMS);
+      updateUndoUI();
+    }
+
+    function performUndo() {
+      const entry = (state.undoStack || []).pop();
+      if (!entry) return;
+      state.activeRound = entry.activeRound; state.selectedPlayerId = entry.selectedPlayerId;
+      state.currentBid = entry.currentBid; state.leadingTeamId = entry.leadingTeamId;
+      state.players = entry.players; state.teams = entry.teams;
+      saveState(); renderAll(); showToast(`Undid: ${entry.label}`);
+    }
+
+    function updateUndoUI() {
+      const btn = document.getElementById('header-undo-btn');
+      const count = (state.undoStack || []).length;
+      btn.textContent = `Undo (${count})`;
+      btn.disabled = count === 0;
+    }
+
+    // ==================== AUCTION LOGIC ====================
+    function getRoundBasePrice(r) { return Number(state.settings.roundBasePrices?.[r] ?? 100); }
+    function getRoundQuota(r) { return Number(state.settings.roundQuotas?.[r] ?? 1); }
+
+    function computeTeamStats(teamId, roundNum = state.activeRound) {
+      const startingPurse = Number(state.settings.startingPurse || 10000);
+      const squadSize = Number(state.settings.squadSize || 14);
+      const sold = state.players.filter(p => p.status === 'SOLD' && p.soldToTeamId === teamId);
+      const totalSpent = sold.reduce((s, p) => s + Number(p.soldPrice || 0), 0);
+      const remainingPurse = Math.max(0, startingPurse - totalSpent);
+      const totalBought = sold.length;
+      const roundBoughtCount = sold.filter(p => Number(p.round) === Number(roundNum)).length;
+      const roundQuota = getRoundQuota(roundNum);
+      const isQuotaFull = roundBoughtCount >= roundQuota;
+      const slotsLeft = Math.max(0, squadSize - totalBought);
+      const reserved = Math.max(0, slotsLeft - 1) * getRoundBasePrice(roundNum);
+      let maxBid = slotsLeft === 0 ? 0 : Math.max(0, remainingPurse - reserved);
+      const cap = Number(state.settings.maxBidPerPlayer || 0);
+      if (cap > 0) maxBid = Math.min(maxBid, cap);
+      const quotaBlocked = state.settings.hardQuotaLock !== false && isQuotaFull;
+      const canBid = slotsLeft > 0 && !quotaBlocked && maxBid >= getRoundBasePrice(roundNum);
+      return { remainingPurse, totalSpent, totalBought, squadSize, roundBoughtCount, roundQuota, isQuotaFull, maxBid, canBid };
+    }
+
+    function pickNextPlayer(roundNum, excludeId = null) {
+      const avail = state.players.filter(p => Number(p.round) === Number(roundNum) && p.status === 'AVAILABLE' && p.id !== excludeId);
+      if (avail.length) {
+        const chosen = shuffleArray(avail)[0];
+        state.selectedPlayerId = chosen.id; state.currentBid = getRoundBasePrice(roundNum); state.leadingTeamId = null;
+        return { action: 'NEXT', player: chosen };
+      }
+      if (state.settings.autoReauctionUnsold !== false) {
+        const unsold = state.players.filter(p => Number(p.round) === Number(roundNum) && p.status === 'UNSOLD');
+        if (unsold.length) {
+          unsold.forEach(p => { p.status = 'AVAILABLE'; p.unsoldCycle = (p.unsoldCycle || 0) + 1; });
+          const chosen = shuffleArray(unsold)[0];
+          state.selectedPlayerId = chosen.id; state.currentBid = getRoundBasePrice(roundNum); state.leadingTeamId = null;
+          return { action: 'REAUCTION', count: unsold.length, player: chosen };
+        }
+      }
+      if (roundNum < state.settings.totalRounds) { state.activeRound = roundNum + 1; return pickNextPlayer(state.activeRound, null); }
+      return { action: 'DONE', player: null };
+    }
+
+    function getActivePlayer() {
+      let p = state.players.find(pl => pl.id === state.selectedPlayerId && Number(pl.round) === Number(state.activeRound));
+      if (!p) p = pickNextPlayer(state.activeRound).player;
+      return p;
+    }
+
+    function switchTab(tab) {
+      ['live', 'preview', 'players', 'setup'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'preview') { renderTeamPreview(); if (teamAutoCycleEnabled) startTeamAutoCycle(); }
+      else stopTeamAutoCycle();
+      if (tab === 'live') renderLiveAuction();
+      if (tab === 'players') renderPlayersManagement();
+      if (tab === 'setup') renderSetupTab();
+    }
+
+    function toggleStageMode() {
+      document.body.classList.toggle('stage-mode');
+      document.getElementById('stage-mode-btn').classList.toggle('active-mode', document.body.classList.contains('stage-mode'));
+    }
+
+    function selectRound(r) {
+      state.activeRound = Math.min(state.settings.totalRounds, Math.max(1, Number(r)));
+      const found = state.players.find(p => Number(p.round) === state.activeRound && p.status === 'AVAILABLE') || state.players.find(p => Number(p.round) === state.activeRound);
+      state.selectedPlayerId = found ? found.id : null;
+      state.currentBid = getRoundBasePrice(state.activeRound);
+      state.leadingTeamId = null;
+      saveState(); renderLiveAuction();
+    }
+
+    function shuffleRoundOrder(r) {
+      const res = pickNextPlayer(r, state.selectedPlayerId);
+      saveState(); renderLiveAuction();
+      if (res.player) showToast(`Random pick: ${res.player.name}`);
+    }
+
+    function renderLiveAuction() {
+      updateUndoUI();
+      const totalRounds = state.settings.totalRounds;
+      const neededPool = state.settings.teamCount * state.settings.squadSize;
+      document.getElementById('pool-readiness-pill').textContent = `Pool: ${state.players.length} / ${neededPool} Target`;
+
+      let chips = '';
+      for (let r = 1; r <= totalRounds; r++) {
+        const rp = state.players.filter(p => Number(p.round) === r);
+        const done = rp.length > 0 && rp.every(p => p.status === 'SOLD');
+        chips += `<button onclick="selectRound(${r})" class="round-chip ${r === state.activeRound ? 'active' : done ? 'completed' : ''}">R${r}</button>`;
+      }
+      document.getElementById('round-chips-container').innerHTML = chips;
+
+      const baseFare = getRoundBasePrice(state.activeRound);
+      document.getElementById('round-rule-summary').innerHTML = `Base: <strong>${formatNumberOnly(baseFare)}</strong> • Quota: <strong>${getRoundQuota(state.activeRound)}/Team</strong>`;
+      document.getElementById('spotlight-round-tag').textContent = `Round ${state.activeRound} • ${state.settings.leagueCode}`;
+      document.getElementById('spotlight-base-price').textContent = formatNumberOnly(baseFare);
+
+      state.settings.bidSteps.forEach((st, i) => {
+        const btn = document.getElementById('step-btn-' + (i + 1));
+        if (btn) btn.textContent = `+${formatNumberOnly(st)}`;
+      });
+
+      const player = getActivePlayer();
+      const photoEl = document.getElementById('spotlight-player-photo');
+      const roleEl = document.getElementById('spotlight-player-role');
+      const nameEl = document.getElementById('spotlight-player-name');
+      const bidEl = document.getElementById('spotlight-current-bid');
+      const badge = document.getElementById('spotlight-status-badge');
+      const soldBtn = document.getElementById('hammer-sold-btn');
+      const unsoldBtn = document.getElementById('hammer-unsold-btn');
+
+      if (!player) {
+        photoEl.src = makeAvatarSvg('NA'); roleEl.textContent = 'ROUND EMPTY';
+        nameEl.textContent = `NO PLAYERS IN R${state.activeRound}`; bidEl.textContent = formatNumberOnly(baseFare);
+        badge.textContent = 'IDLE'; badge.className = 'status-badge';
+        soldBtn.disabled = unsoldBtn.disabled = true;
+      } else {
+        photoEl.src = player.photo || makeAvatarSvg(player.name); roleEl.textContent = player.role; nameEl.textContent = player.name;
+        const isSold = player.status === 'SOLD';
+        bidEl.textContent = formatNumberOnly(isSold ? player.soldPrice : Math.max(baseFare, state.currentBid));
+        badge.textContent = isSold ? 'SOLD' : player.status === 'UNSOLD' ? 'UNSOLD' : player.unsoldCycle ? `RE-AUCTION #${player.unsoldCycle}` : 'ON THE BLOCK';
+        badge.className = isSold || player.status === 'UNSOLD' ? 'status-badge sold' : 'status-badge';
+        soldBtn.disabled = isSold; unsoldBtn.disabled = isSold || player.status === 'UNSOLD';
+      }
+
+      const manual = document.getElementById('manual-bid-input');
+      if (manual && document.activeElement !== manual) manual.value = Math.max(baseFare, state.currentBid);
+
+      const leader = state.teams.find(t => t.id === state.leadingTeamId);
+      document.getElementById('spotlight-log-text').textContent = leader ? `Selected: ${leader.name} (${leader.code}) @ ${formatAmount(state.currentBid)}` : 'Tap a team card to select & bid';
+      document.getElementById('release-current-sold-btn').classList.toggle('hidden', !(player && player.status === 'SOLD'));
+      document.getElementById('quick-release-last-btn').classList.toggle('hidden', !(state.undoStack || []).length);
+
+      document.getElementById('teams-bid-grid').innerHTML = state.teams.map(t => {
+        const st = computeTeamStats(t.id, state.activeRound);
+        const isLeader = state.leadingTeamId === t.id;
+        const locked = !player || player.status === 'SOLD' || !st.canBid;
+        return `
+          <div onclick="${!locked ? `placeTeamBid('${t.id}')` : ''}" class="team-bid-card" style="background:${t.jerseyColor};border-color:${isLeader ? '#fff' : t.jerseyColor};color:#fff;cursor:${locked ? 'default' : 'pointer'};opacity:${locked ? '0.78' : '1'};">
+            <div class="team-card-top">
+              <div class="team-card-ident">
+                <img src="${t.teamLogo}" class="team-logo-thumb" alt="" />
+                <img src="${t.ownerPhoto}" class="team-owner-thumb" alt="" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="team-code-tag" style="background:rgba(0,0,0,0.35);">${escapeHtml(t.code)}</span>
+                    <h3 class="font-display team-title-text">${escapeHtml(t.name)}</h3>
+                  </div>
+                  <div class="text-[10px]" style="opacity:0.9;">Squad: ${st.totalBought}/${st.squadSize} • ${isLeader ? 'SELECTED' : locked ? 'LOCKED' : 'TAP TO BID'}</div>
+                </div>
+              </div>
+              <span class="round-quota-badge ${st.isQuotaFull ? 'quota-full' : ''}" style="${st.isQuotaFull ? '' : 'background:rgba(0,0,0,0.32);'}">R${state.activeRound}: ${st.roundBoughtCount}/${st.roundQuota}</span>
+            </div>
+            <div class="team-card-bottom">
+              <div class="purse-limit-hero-box" style="background:rgba(0,0,0,0.28);"><span class="text-[9px] uppercase font-bold">Purse</span><strong class="font-hud purse-limit-hero-value">${formatNumberOnly(st.remainingPurse)}</strong></div>
+              <div class="max-bid-hero-box" style="background:rgba(0,0,0,0.28);"><span class="text-[9px] uppercase font-bold">Max Bid</span><strong class="font-hud max-bid-hero-value">${formatNumberOnly(st.maxBid)}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function placeTeamBid(teamId) {
+      const player = getActivePlayer(); if (!player || player.status === 'SOLD') return;
+      const team = state.teams.find(t => t.id === teamId);
+      const st = computeTeamStats(teamId, state.activeRound);
+      if (st.isQuotaFull && state.settings.hardQuotaLock !== false) { showToast(`${team.code} round quota full`); return; }
+      const bid = Math.max(getRoundBasePrice(state.activeRound), state.currentBid);
+      if (bid > st.maxBid) { showToast(`Exceeds ${team.code} max bid (${formatAmount(st.maxBid)})`); return; }
+      state.leadingTeamId = teamId; state.currentBid = bid; saveState(); renderLiveAuction();
+    }
+
+    function applyStepBid(idx) {
+      const player = getActivePlayer(); if (!player || player.status === 'SOLD') return;
+      const delta = Number(state.settings.bidSteps[idx] || 50);
+      const next = state.leadingTeamId ? state.currentBid + delta : Math.max(getRoundBasePrice(state.activeRound), state.currentBid);
+      if (state.leadingTeamId && next > computeTeamStats(state.leadingTeamId, state.activeRound).maxBid) { showToast('Max bid limit reached'); return; }
+      state.currentBid = next; saveState(); renderLiveAuction();
+    }
+
+    function applyManualBid() {
+      const val = Number(document.getElementById('manual-bid-input').value);
+      const base = getRoundBasePrice(state.activeRound);
+      if (!Number.isFinite(val) || val < base) { showToast(`Min bid is ${formatAmount(base)}`); return; }
+      if (state.leadingTeamId && val > computeTeamStats(state.leadingTeamId, state.activeRound).maxBid) { showToast('Exceeds max bid'); return; }
+      state.currentBid = Math.floor(val); saveState(); renderLiveAuction();
+    }
+
+    function openSoldModal() {
+      const player = getActivePlayer(); const team = state.teams.find(t => t.id === state.leadingTeamId);
+      if (!player || !team) { showToast('Select a team first'); return; }
+      const price = Math.max(getRoundBasePrice(state.activeRound), state.currentBid);
+      document.getElementById('sold-modal-photo').src = player.photo || makeAvatarSvg(player.name);
+      document.getElementById('sold-modal-player-name').textContent = player.name;
+      document.getElementById('sold-modal-role').textContent = `${player.role} • Round ${state.activeRound}`;
+      document.getElementById('sold-modal-team-name').textContent = `${team.name} (${team.code})`;
+      document.getElementById('sold-modal-price').textContent = formatAmount(price);
+      document.getElementById('sold-modal').classList.remove('hidden');
+    }
+
+    function closeSoldModal() { document.getElementById('sold-modal').classList.add('hidden'); }
+
+    function confirmSoldPlayer() {
+      const player = getActivePlayer(); const team = state.teams.find(t => t.id === state.leadingTeamId);
+      if (!player || !team) return;
+      pushUndoSnapshot(`Sold ${player.name}`);
+      player.status = 'SOLD'; player.soldToTeamId = team.id; player.soldPrice = Math.max(getRoundBasePrice(player.round), state.currentBid);
+      closeSoldModal();
+      const res = pickNextPlayer(player.round, player.id);
+      saveState(); renderLiveAuction();
+      showToast(`${player.name} SOLD to ${team.code}${res.action === 'REAUCTION' ? ' • Unsold re-entered!' : ''}`);
+    }
+
+    function markPlayerUnsold() {
+      const player = getActivePlayer(); if (!player || player.status === 'SOLD') return;
+      pushUndoSnapshot(`Unsold ${player.name}`);
+      player.status = 'UNSOLD'; pickNextPlayer(player.round, player.id);
+      saveState(); renderLiveAuction(); showToast(`${player.name} marked UNSOLD`);
+    }
+
+    function nextPlayerInRound() { pickNextPlayer(state.activeRound, state.selectedPlayerId); saveState(); renderLiveAuction(); }
+    function releaseActiveSoldPlayer() { const p = getActivePlayer(); if (p && p.status === 'SOLD') releasePlayerToPool(p.id); }
+
+    // ==================== PREVIEW ====================
+    function stopTeamAutoCycle() { if (teamAutoCycleTimer) { clearInterval(teamAutoCycleTimer); teamAutoCycleTimer = null; } }
+    function startTeamAutoCycle() {
+      stopTeamAutoCycle();
+      if (!teamAutoCycleEnabled || state.teams.length < 2) return;
+      teamAutoCycleTimer = setInterval(() => {
+        if (document.getElementById('view-preview').classList.contains('hidden')) return;
+        const idx = state.teams.findIndex(t => t.id === state.previewTeamId);
+        state.previewTeamId = state.teams[(idx + 1) % state.teams.length].id;
+        renderTeamPreview();
+      }, teamAutoCycleIntervalMs);
+    }
+    function toggleTeamAutoCycle() { teamAutoCycleEnabled = !teamAutoCycleEnabled; document.getElementById('auto-cycle-toggle-btn').textContent = teamAutoCycleEnabled ? 'Auto Cycle: ON' : 'Auto Cycle: PAUSED'; if (teamAutoCycleEnabled) startTeamAutoCycle(); else stopTeamAutoCycle(); }
+    function changeTeamCycleInterval(v) { teamAutoCycleIntervalMs = Number(v) || 5000; if (teamAutoCycleEnabled) startTeamAutoCycle(); }
+    function selectPreviewTeamFromDropdown(id) { state.previewTeamId = id; renderTeamPreview(); }
+    function selectPreviewTargetRound(r) { previewCalcRound = Number(r) || 1; renderTeamPreview(); }
+    function prevPreviewTeam() { const i = state.teams.findIndex(t => t.id === state.previewTeamId); state.previewTeamId = state.teams[(i - 1 + state.teams.length) % state.teams.length].id; renderTeamPreview(); }
+    function nextPreviewTeam() { const i = state.teams.findIndex(t => t.id === state.previewTeamId); state.previewTeamId = state.teams[(i + 1) % state.teams.length].id; renderTeamPreview(); }
+
+    function renderTeamPreview() {
+      const totalRounds = state.settings.totalRounds;
+      const calcRound = Math.min(totalRounds, Math.max(1, previewCalcRound));
+      document.getElementById('preview-team-select').innerHTML = state.teams.map(t => `<option value="${t.id}" ${t.id === state.previewTeamId ? 'selected' : ''}>${escapeHtml(t.name)} (${escapeHtml(t.code)})</option>`).join('');
+      let rOpts = '';
+      for (let r = 1; r <= totalRounds; r++) rOpts += `<option value="${r}" ${r === calcRound ? 'selected' : ''}>Max Bid R${r}</option>`;
+      document.getElementById('preview-target-round-select').innerHTML = rOpts;
+
+      const team = state.teams.find(t => t.id === state.previewTeamId) || state.teams[0];
+      if (!team) return;
+      state.previewTeamId = team.id;
+      const st = computeTeamStats(team.id, calcRound);
+      const squad = state.players.filter(p => p.status === 'SOLD' && p.soldToTeamId === team.id);
+
+      const banner = document.getElementById('preview-team-banner');
+      banner.style.background = team.jerseyColor; banner.style.borderColor = team.jerseyColor; banner.style.color = '#fff';
+      banner.innerHTML = `
+        <div class="flex items-center gap-3">
+          <img src="${team.teamLogo}" class="w-14 h-14 rounded-xl object-cover border-2 border-white" alt="" />
+          <div><h2 class="font-display text-xl font-black m-0">${escapeHtml(team.name)} (${escapeHtml(team.code)})</h2><div class="text-xs opacity-90">Owner: ${escapeHtml(team.ownerName)}</div></div>
+        </div>
+        <div class="preview-metrics-grid">
+          <div class="preview-metric-box" style="background:rgba(0,0,0,0.28);"><div class="text-[10px] uppercase">Purse</div><div class="font-hud font-black">${formatNumberOnly(st.remainingPurse)}</div></div>
+          <div class="preview-metric-box" style="background:rgba(0,0,0,0.28);"><div class="text-[10px] uppercase">Max Bid</div><div class="font-hud font-black">${formatNumberOnly(st.maxBid)}</div></div>
+          <div class="preview-metric-box" style="background:rgba(0,0,0,0.28);"><div class="text-[10px] uppercase">Spent</div><div class="font-hud font-black">${formatNumberOnly(st.totalSpent)}</div></div>
+          <div class="preview-metric-box" style="background:rgba(0,0,0,0.28);"><div class="text-[10px] uppercase">Squad</div><div class="font-hud font-black">${st.totalBought}/${st.squadSize}</div></div>
+        </div>
+      `;
+
+      document.getElementById('preview-vertical-purse-list').innerHTML = state.teams.map(t => {
+        const ts = computeTeamStats(t.id, calcRound);
+        return `<div onclick="selectPreviewTeamFromDropdown('${t.id}')" class="vertical-purse-row ${t.id === team.id ? 'active-team' : ''}" style="background:${t.jerseyColor};border-color:${t.jerseyColor};color:#fff;">
+          <div><strong>${escapeHtml(t.code)}</strong> • ${escapeHtml(t.name)} <span class="text-xs opacity-85">(${ts.totalBought}/${ts.squadSize})</span></div>
+          <div class="font-hud text-xs font-black">Purse ${formatNumberOnly(ts.remainingPurse)} | Max ${formatNumberOnly(ts.maxBid)}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('preview-roster-count').textContent = `${squad.length} / ${st.squadSize}`;
+      document.getElementById('preview-squad-grid').innerHTML = squad.length
+        ? squad.map(p => `<div class="squad-player-card" style="background:${team.jerseyColor};border-color:${team.jerseyColor};color:#fff;"><img src="${p.photo || makeAvatarSvg(p.name)}" class="squad-card-portrait rounded-lg object-cover" alt="" /><div><div class="font-bold text-sm">${escapeHtml(p.name)}</div><div class="text-[11px] opacity-85">${escapeHtml(p.role)} • R${p.round}</div><div class="font-hud text-xs font-black mt-1">${formatAmount(p.soldPrice)}</div></div></div>`).join('')
+        : `<div class="text-sm text-[var(--text-muted)]">No players bought yet.</div>`;
+
+      const idx = state.teams.findIndex(t => t.id === team.id);
+      document.getElementById('auto-cycle-status-badge').textContent = `${idx + 1} / ${state.teams.length}`;
+    }
+
+    // ==================== PLAYERS & TEAMS ====================
+    function populateRoundSelects() {
+      const total = state.settings.totalRounds;
+      let opts = '';
+      for (let r = 1; r <= total; r++) opts += `<option value="${r}">Round ${r}</option>`;
+      document.getElementById('player-round-input').innerHTML = opts;
+      document.getElementById('filter-round-select').innerHTML = `<option value="ALL">All Rounds</option>` + opts;
+    }
+
+    async function handlePlayerPhotoFile(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      pendingPlayerPhotoDataUrl = await compressImageFile(f, 900);
+      document.getElementById('player-photo-preview').src = pendingPlayerPhotoDataUrl;
+    }
+
+    function resetPlayerForm() {
+      document.getElementById('edit-player-id').value = ''; document.getElementById('player-name-input').value = '';
+      document.getElementById('player-photo-file').value = ''; pendingPlayerPhotoDataUrl = '';
+      document.getElementById('player-photo-preview').src = makeAvatarSvg('PL');
+      document.getElementById('player-form-title').textContent = 'Add New Player';
+    }
+
+    function editPlayer(id) {
+      const p = state.players.find(pl => pl.id === id); if (!p) return;
+      document.getElementById('edit-player-id').value = p.id; document.getElementById('player-name-input').value = p.name;
+      document.getElementById('player-role-input').value = p.role; document.getElementById('player-round-input').value = p.round;
+      pendingPlayerPhotoDataUrl = p.photo || ''; document.getElementById('player-photo-preview').src = p.photo || makeAvatarSvg(p.name);
+      document.getElementById('player-form-title').textContent = 'Edit Player';
+    }
+
+    function handlePlayerFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-player-id').value;
+      const name = document.getElementById('player-name-input').value.trim();
+      const role = document.getElementById('player-role-input').value;
+      const round = Math.min(state.settings.totalRounds, Math.max(1, Number(document.getElementById('player-round-input').value) || 1));
+      if (!name) return;
+      pushUndoSnapshot(id ? `Edit ${name}` : `Add ${name}`);
+      const photo = pendingPlayerPhotoDataUrl || makeAvatarSvg(name.split(' ').map(w => w[0]).join(''), role);
+      if (id) { const p = state.players.find(pl => pl.id === id); if (p) Object.assign(p, { name, role, round, photo }); }
+      else {
+        const np = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2,5)}`, name, role, round, photo, status: 'AVAILABLE', soldToTeamId: null, soldPrice: null, unsoldCycle: 0 };
+        state.players.push(np);
+        if (!state.selectedPlayerId && round === state.activeRound) state.selectedPlayerId = np.id;
+      }
+      saveState(); resetPlayerForm(); renderPlayersManagement(); renderLiveAuction();
+    }
+
+    function downloadPlayerCsvTemplate() {
+      const csv = 'Name,Role,Round\nVirat Sharma,Batsman,1\nJasprit Kulkarni,Bowler,1\nHardik Sawant,All-Rounder,2';
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'auction_players_template.csv'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    async function handlePlayerSpreadsheetImport(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array' });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+      const lines = rows.map(r => `${r.Name || r.name || ''}, ${r.Role || r.role || 'All-Rounder'}, ${r.Round || r.round || 1}`).filter(l => l.split(',')[0].trim());
+      document.getElementById('bulk-players-textarea').value = lines.join('\n');
+      e.target.value = ''; handleBulkAddPlayers();
+    }
+
+    function handleBulkAddPlayers() {
+      const lines = (document.getElementById('bulk-players-textarea').value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+      pushUndoSnapshot(`Import ${lines.length} players`);
+      lines.forEach((line, i) => {
+        const [name, role = 'All-Rounder', rRaw] = line.split(',').map(s => s.trim());
+        if (!name) return;
+        const round = Math.min(state.settings.totalRounds, Math.max(1, Number(rRaw) || 1));
+        state.players.push({ id: `p_${Date.now()}_${i}`, name, role, round, photo: makeAvatarSvg(name.split(' ').map(w => w[0]).join(''), role), status: 'AVAILABLE', soldToTeamId: null, soldPrice: null, unsoldCycle: 0 });
+      });
+      document.getElementById('bulk-players-textarea').value = '';
+      saveState(); renderPlayersManagement(); renderLiveAuction(); showToast(`Imported ${lines.length} players`);
+    }
+
+    async function handleBulkPhotosByName(e) {
+      const files = Array.from(e.target.files || []); if (!files.length) return;
+      pushUndoSnapshot('Bulk Photos');
+      const norm = s => String(s || '').toLowerCase().replace(/\.[^/.]+$/, '').replace(/[_\-]+/g, ' ').trim();
+      let matched = 0;
+      for (const f of files) {
+        const key = norm(f.name);
+        const targets = state.players.filter(p => norm(p.name) === key);
+        if (targets.length) { const url = await compressImageFile(f, 900); targets.forEach(t => { t.photo = url; }); matched += targets.length; }
+      }
+      e.target.value = ''; saveState();
+      document.getElementById('bulk-photo-match-report').textContent = `Matched ${matched} / ${files.length} files`;
+      renderPlayersManagement(); renderLiveAuction();
+    }
+
+    function handleOneTimeDeleteAllPlayers() {
+      if (!deleteAllArmed) {
+        deleteAllArmed = true;
+        document.getElementById('delete-all-players-btn').textContent = 'Click Again';
+        document.getElementById('delete-all-players-btn').classList.add('danger-armed');
+        setTimeout(() => { deleteAllArmed = false; renderPlayersManagement(); }, 4000);
+        return;
+      }
+      pushUndoSnapshot('Delete All Players');
+      state.players = []; state.selectedPlayerId = null; deleteAllArmed = false;
+      saveState(); renderPlayersManagement(); renderLiveAuction();
+    }
+
+    function deletePlayer(id) {
+      const p = state.players.find(pl => pl.id === id); if (!p || p.status === 'SOLD') return;
+      pushUndoSnapshot(`Delete ${p.name}`); state.players = state.players.filter(pl => pl.id !== id);
+      saveState(); renderPlayersManagement(); renderLiveAuction();
+    }
+
+    function releasePlayerToPool(id) {
+      const p = state.players.find(pl => pl.id === id); if (!p) return;
+      pushUndoSnapshot(`Release ${p.name}`); p.status = 'AVAILABLE'; p.soldToTeamId = null; p.soldPrice = null;
+      saveState(); renderPlayersManagement(); renderLiveAuction();
+    }
+
+    function renderPlayersManagement() {
+      populateRoundSelects();
+      const btn = document.getElementById('delete-all-players-btn');
+      btn.textContent = deleteAllArmed ? 'Click Again' : 'Delete All'; btn.classList.toggle('danger-armed', deleteAllArmed);
+      if (!pendingPlayerPhotoDataUrl) document.getElementById('player-photo-preview').src = makeAvatarSvg('PL');
+      document.getElementById('pool-total-count').textContent = state.players.length;
+
+      const rf = document.getElementById('filter-round-select').value;
+      const sf = document.getElementById('filter-status-select').value;
+      const rows = state.players.filter(p => (rf === 'ALL' || Number(p.round) === Number(rf)) && (sf === 'ALL' || p.status === sf));
+      document.getElementById('players-table-body').innerHTML = rows.map(p => {
+        const buyer = state.teams.find(t => t.id === p.soldToTeamId);
+        return `<tr>
+          <td><div class="flex items-center gap-2"><img src="${p.photo || makeAvatarSvg(p.name)}" class="mini-avatar" alt="" /><strong>${escapeHtml(p.name)}</strong></div></td>
+          <td class="font-hud">R${p.round}</td><td>${escapeHtml(p.role)}</td><td>${p.status}</td>
+          <td class="font-hud">${p.status === 'SOLD' && buyer ? `${buyer.code} • ${formatNumberOnly(p.soldPrice)}` : '-'}</td>
+          <td class="flex gap-1">
+            <button onclick="editPlayer('${p.id}')" class="pill-btn py-1 px-2 text-[10px]">Edit</button>
+            ${p.status === 'SOLD' ? `<button onclick="releasePlayerToPool('${p.id}')" class="pill-btn danger-btn py-1 px-2 text-[10px]">Release</button>` : `<button onclick="deletePlayer('${p.id}')" class="pill-btn py-1 px-2 text-[10px]">Del</button>`}
+          </td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('teams-editor-grid').innerHTML = state.teams.map(t => `
+        <div class="p-3 rounded-xl border space-y-2" style="border-color:${t.jerseyColor};">
+          <div class="flex items-center gap-2">
+            <img src="${t.teamLogo}" class="w-9 h-9 rounded-lg object-cover" alt="" />
+            <input type="text" value="${escapeHtml(t.code)}" onchange="updateTeamField('${t.id}','code',this.value)" class="dark-input py-1 px-2 text-xs font-bold w-20 uppercase" />
+            <input type="text" value="${escapeHtml(t.name)}" onchange="updateTeamField('${t.id}','name',this.value)" class="dark-input py-1 px-2 text-xs font-bold flex-1" />
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" value="${escapeHtml(t.ownerName)}" onchange="updateTeamField('${t.id}','ownerName',this.value)" class="dark-input py-1 px-2 text-xs flex-1" />
+            <input type="color" value="${t.jerseyColor}" onchange="updateTeamField('${t.id}','jerseyColor',this.value)" class="w-8 h-7 rounded cursor-pointer" />
+            <label class="pill-btn py-1 px-2 text-[10px] cursor-pointer">Logo<input type="file" accept="image/*" class="hidden" onchange="handleTeamLogoUpload(event,'${t.id}')" /></label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateTeamField(id, field, val) {
+      const t = state.teams.find(tm => tm.id === id); if (!t) return;
+      t[field] = field === 'code' ? String(val).trim().slice(0, 5).toUpperCase() : String(val).trim();
+      saveState(); renderLiveAuction(); renderTeamPreview();
+    }
+
+    async function handleTeamLogoUpload(e, id) {
+      const f = e.target.files?.[0]; const t = state.teams.find(tm => tm.id === id); if (!f || !t) return;
+      t.teamLogo = await compressImageFile(f, 500); e.target.value = '';
+      saveState(); renderPlayersManagement(); renderLiveAuction();
+    }
+
+    // ==================== SETUP ====================
+    function renderSetupTab() {
+      const s = state.settings;
+      document.getElementById('profiles-list-container').innerHTML = registry.profiles.map(p => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[var(--bg-subtle-box)] border border-[var(--border-subtle)]">
+          <div class="text-xs"><strong>${escapeHtml(p.name)}</strong> <span class="league-code-pill">${escapeHtml(p.code)}</span></div>
+          <div class="flex gap-1.5">
+            ${p.id === registry.activeProfileId ? `<span class="round-badge">Active</span>` : `<button onclick="switchAuctionProfile('${p.id}')" class="pill-btn py-1 px-2 text-[10px]">Switch</button>`}
+            ${registry.profiles.length > 1 ? `<button onclick="deleteAuctionProfile('${p.id}')" class="pill-btn danger-btn py-1 px-2 text-[10px]">Delete</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('setup-league-name').value = s.leagueName;
+      document.getElementById('setup-league-code').value = s.leagueCode;
+      document.getElementById('setup-team-count').value = s.teamCount;
+      document.getElementById('setup-squad-size').value = s.squadSize;
+      document.getElementById('setup-total-rounds').value = s.totalRounds;
+      document.getElementById('setup-starting-purse').value = s.startingPurse;
+      document.getElementById('setup-currency-unit').value = s.currencyUnit || 'PTS';
+      document.getElementById('setup-max-bid-cap').value = s.maxBidPerPlayer || 0;
+      document.getElementById('setup-hard-quota-lock').checked = s.hardQuotaLock !== false;
+      document.getElementById('setup-auto-reauction').checked = s.autoReauctionUnsold !== false;
+      document.getElementById('setup-indian-format').checked = s.indianNumberFormat !== false;
+      document.getElementById('setup-theme-select').value = s.theme;
+      document.getElementById('setup-league-font').value = s.leagueFont;
+      s.bidSteps.forEach((v, i) => { const el = document.getElementById('step-cfg-' + i); if (el) el.value = v; });
+
+      let rows = '';
+      for (let r = 1; r <= s.totalRounds; r++) {
+        rows += `<tr><td class="font-hud font-bold">Round ${r}</td><td><input type="number" min="0" value="${getRoundBasePrice(r)}" onchange="updateRoundBasePrice(${r},this.value)" class="dark-input font-hud py-1 px-2 text-xs w-28" /></td><td><input type="number" min="0" value="${getRoundQuota(r)}" onchange="updateRoundQuota(${r},this.value)" class="dark-input font-hud py-1 px-2 text-xs w-24" /></td></tr>`;
+      }
+      document.getElementById('round-config-table-body').innerHTML = rows;
+    }
+
+    function updateLeagueSettingsLive() {
+      state.settings.leagueName = document.getElementById('setup-league-name').value;
+      state.settings.leagueCode = document.getElementById('setup-league-code').value.toUpperCase();
+      saveState(); applyHeaderBranding(); renderProfilesDropdown();
+    }
+
+    function updateTeamCount(v) {
+      const count = Math.min(MAX_TEAMS, Math.max(2, Math.floor(Number(v) || 8)));
+      pushUndoSnapshot(`Team Count -> ${count}`);
+      state.settings.teamCount = count; state.teams = generateTeams(count, state.teams);
+      if (!state.teams.some(t => t.id === state.previewTeamId)) state.previewTeamId = state.teams[0].id;
+      if (state.leadingTeamId && !state.teams.some(t => t.id === state.leadingTeamId)) state.leadingTeamId = null;
+      state.settings.leagueSubtitle = buildSubtitle(state.settings);
+      saveState(); applyHeaderBranding(); renderSetupTab(); renderLiveAuction(); renderTeamPreview();
+    }
+
+    function updateSquadSize(v) {
+      state.settings.squadSize = Math.min(30, Math.max(1, Math.floor(Number(v) || 14)));
+      state.settings.leagueSubtitle = buildSubtitle(state.settings);
+      saveState(); applyHeaderBranding(); renderLiveAuction(); renderTeamPreview();
+    }
+
+    function updateTotalRounds(v) {
+      const total = Math.min(MAX_ROUNDS, Math.max(1, Math.floor(Number(v) || 13)));
+      const maps = buildRoundMaps(total, state.settings.roundBasePrices, state.settings.roundQuotas);
+      state.settings.totalRounds = total; state.settings.roundBasePrices = maps.roundBasePrices; state.settings.roundQuotas = maps.roundQuotas;
+      if (state.activeRound > total) state.activeRound = total;
+      state.settings.leagueSubtitle = buildSubtitle(state.settings);
+      saveState(); applyHeaderBranding(); renderSetupTab(); renderLiveAuction();
+    }
+
+    function updateStartingPurse(v) { state.settings.startingPurse = Math.max(100, Number(v) || 10000); state.settings.leagueSubtitle = buildSubtitle(state.settings); saveState(); applyHeaderBranding(); renderLiveAuction(); renderTeamPreview(); }
+    function updateCurrencySettings() { state.settings.currencyUnit = document.getElementById('setup-currency-unit').value; state.settings.indianNumberFormat = document.getElementById('setup-indian-format').checked; state.settings.leagueSubtitle = buildSubtitle(state.settings); saveState(); applyHeaderBranding(); renderLiveAuction(); renderTeamPreview(); }
+    function updateBidRules() { state.settings.maxBidPerPlayer = Math.max(0, Number(document.getElementById('setup-max-bid-cap').value) || 0); state.settings.hardQuotaLock = document.getElementById('setup-hard-quota-lock').checked; state.settings.autoReauctionUnsold = document.getElementById('setup-auto-reauction').checked; saveState(); renderLiveAuction(); }
+    function updateBidSteps() { state.settings.bidSteps = [0, 1, 2, 3].map(i => Math.max(1, Number(document.getElementById('step-cfg-' + i).value) || 50)); saveState(); renderLiveAuction(); }
+    function updateRoundBasePrice(r, v) { state.settings.roundBasePrices[r] = Math.max(0, Number(v) || 0); saveState(); renderLiveAuction(); }
+    function updateRoundQuota(r, v) { state.settings.roundQuotas[r] = Math.max(0, Number(v) || 0); saveState(); renderLiveAuction(); }
+
+    function applyRoundRulesToAll() {
+      const b = Number(document.getElementById('bulk-round-base').value);
+      const q = Number(document.getElementById('bulk-round-quota').value);
+      for (let r = 1; r <= state.settings.totalRounds; r++) {
+        if (document.getElementById('bulk-round-base').value !== '' && Number.isFinite(b)) state.settings.roundBasePrices[r] = Math.max(0, b);
+        if (document.getElementById('bulk-round-quota').value !== '' && Number.isFinite(q)) state.settings.roundQuotas[r] = Math.max(0, q);
+      }
+      saveState(); renderSetupTab(); renderLiveAuction(); showToast('Applied to all rounds');
+    }
+
+    function setTheme(t) { state.settings.theme = t; document.body.setAttribute('data-theme', t); saveState(); }
+    function setLeagueFont(f) { if (VALID_LEAGUE_FONTS.includes(f)) { state.settings.leagueFont = f; document.body.setAttribute('data-league-font', f); saveState(); } }
+    async function handleLeagueLogoUpload(e) { const f = e.target.files?.[0]; if (!f) return; state.settings.leagueLogo = await compressImageFile(f, 360); e.target.value = ''; saveState(); applyHeaderBranding(); }
+    async function handleStageBgUpload(e) { const f = e.target.files?.[0]; if (!f) return; state.settings.stageBackgroundImage = await compressImageFile(f, 2000); e.target.value = ''; saveState(); applyStageBg(); }
+    function clearStageBgImage() { state.settings.stageBackgroundImage = ''; saveState(); applyStageBg(); }
+
+    function applyStageBg() {
+      const bg = state.settings.stageBackgroundImage;
+      document.body.classList.toggle('has-custom-bg', Boolean(bg));
+      document.body.style.backgroundImage = bg ? `url("${bg}")` : '';
+    }
+
+    function applyHeaderBranding() {
+      const s = state.settings;
+      document.getElementById('header-league-name').textContent = s.leagueName;
+      document.getElementById('header-league-code').textContent = s.leagueCode;
+      document.getElementById('header-league-subtitle').textContent = s.leagueSubtitle || buildSubtitle(s);
+      document.getElementById('header-logo-box').innerHTML = s.leagueLogo ? `<img src="${s.leagueLogo}" alt="" />` : `<span class="font-display font-black text-lg">${escapeHtml(s.leagueCode.slice(0,3))}</span>`;
+    }
+
+    function renderProfilesDropdown() {
+      document.getElementById('header-profile-select').innerHTML = registry.profiles.map(p => `<option value="${p.id}" ${p.id === registry.activeProfileId ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.code)})</option>`).join('');
+    }
+
+    function exportStateJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `${state.settings.leagueCode}_backup.json`; a.click(); URL.revokeObjectURL(url);
+    }
+
+    function importStateJson(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { state = JSON.parse(String(reader.result)); saveState(); applyAllVisuals(); renderAll(); showToast('Backup imported'); }
+        catch (_err) { showToast('Invalid JSON'); }
+        e.target.value = '';
+      };
+      reader.readAsText(f);
+    }
+
+    function exportAuctionExcel() {
+      const map = new Map(state.teams.map(t => [t.id, t]));
+      const rows = state.players.filter(p => p.status === 'SOLD').map((p, i) => ({
+        'S.No': i + 1, Player: p.name, Role: p.role, Round: p.round,
+        Team: map.get(p.soldToTeamId)?.name || '', Code: map.get(p.soldToTeamId)?.code || '', Price: p.soldPrice
+      }));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ Status: 'No sold players' }]), 'Sold Players');
+      XLSX.writeFile(wb, `${state.settings.leagueCode}_Auction.xlsx`);
+    }
+
+    function resetDemoData() {
+      pushUndoSnapshot('Before Reset Demo');
+      const s = state.settings;
+      state = createAuctionState({ name: s.leagueName, code: s.leagueCode, teamCount: s.teamCount, squadSize: s.squadSize, totalRounds: s.totalRounds });
+      saveState(); applyAllVisuals(); renderAll(); showToast('Demo reset');
+    }
+
+    function compressImageFile(file, maxDim) {
+      return new Promise(res => {
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const sc = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            res(c.toDataURL('image/jpeg', 0.92));
+          };
+          img.src = String(r.result);
+        };
+        r.readAsDataURL(file);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function applyAllVisuals() {
+      document.body.setAttribute('data-theme', state.settings.theme || 'cream-gold');
+      document.body.setAttribute('data-league-font', state.settings.leagueFont || 'tiro-devanagari');
+      applyHeaderBranding(); applyStageBg(); renderProfilesDropdown(); updateUndoUI();
+    }
+
+    function renderAll() { renderLiveAuction(); renderTeamPreview(); renderPlayersManagement(); renderSetupTab(); }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadRegistryAndState();
+      loadAuthConfigUI();
+    });
+  </script>
+</body>
+</html>
